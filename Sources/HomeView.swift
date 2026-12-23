@@ -128,6 +128,7 @@ struct HomeView: View {
 
     private var bookMap: some View {
         let done = read
+        let todays = Set((weekly ? day.weekly : day.monthly).passages.map(\.chapter))
         return VStack(alignment: .leading, spacing: 12) {
             HStack {
                 Text("הספר שלי").font(.title2.bold())
@@ -138,6 +139,7 @@ struct HomeView: View {
                 }
             }
             ProgressView(value: Double(done.count), total: 150)
+            Text("במסגרת: הפרקים של היום. בצבע: מה שכבר קראתם.").font(.caption).foregroundStyle(.secondary)
             ForEach(Psalms.books, id: \.0) { name, range in
                 Text(name).font(.footnote.bold()).foregroundStyle(.secondary).padding(.top, 6)
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 6), spacing: 8) {
@@ -148,6 +150,7 @@ struct HomeView: View {
                                 .frame(maxWidth: .infinity, minHeight: 44)
                                 .foregroundStyle(done.contains(n) ? .white : Color.primary)
                                 .background(done.contains(n) ? Color.tekhelet : Color.card, in: RoundedRectangle(cornerRadius: 10))
+                                .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(todays.contains(n) ? Color.tekhelet : .clear, lineWidth: 2.5))
                         }
                         .accessibilityLabel("פרק \(n)" + (done.contains(n) ? ", נקרא" : ""))
                     }

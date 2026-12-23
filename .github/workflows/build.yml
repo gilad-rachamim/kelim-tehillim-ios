@@ -36,6 +36,11 @@ jobs:
           xcrun simctl launch "$DEVICE" com.hakelim.tehillim -seenGuide YES -shot reader
           sleep 6
           xcrun simctl io "$DEVICE" screenshot shots/3.png
+          xcrun simctl terminate "$DEVICE" com.hakelim.tehillim
+          xcrun simctl ui "$DEVICE" appearance dark
+          xcrun simctl launch "$DEVICE" com.hakelim.tehillim -seenGuide YES -readChapters 1,2,3,4,5,6,7,8,9
+          sleep 6
+          xcrun simctl io "$DEVICE" screenshot shots/4.png
       - uses: actions/upload-artifact@v4
         with:
           name: shots
