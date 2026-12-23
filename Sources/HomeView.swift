@@ -76,7 +76,7 @@ struct HomeView: View {
                 Button { offset += 1 } label: { Image(systemName: "chevron.forward").frame(width: 44, height: 44) }.accessibilityLabel("יום הבא")
             }
             Text(reading.rangeText)
-                .font(.system(size: 32, weight: .bold, design: .serif))
+                .font(.system(.largeTitle, design: .serif).bold())
                 .multilineTextAlignment(.center)
                 .minimumScaleFactor(0.6)
             NavigationLink(value: reading) {
@@ -120,7 +120,7 @@ struct HomeView: View {
     private func tileLabel(_ title: String, _ icon: String) -> some View {
         VStack(spacing: 8) {
             Image(systemName: icon).font(.title2)
-            Text(title).font(.subheadline.bold()).lineLimit(1).minimumScaleFactor(0.7)
+            Text(title).font(.subheadline.bold()).lineLimit(2).multilineTextAlignment(.center).minimumScaleFactor(0.7)
         }
         .frame(maxWidth: .infinity, minHeight: 76)
         .background(Color.card, in: RoundedRectangle(cornerRadius: 18))
@@ -135,7 +135,7 @@ struct HomeView: View {
                 Spacer()
                 Text("\(done.count) מתוך 150").font(.subheadline).foregroundStyle(.secondary)
                 if !done.isEmpty {
-                    Button("מחדש") { confirmReset = true }.font(.subheadline)
+                    Button { confirmReset = true } label: { Text("מחדש").frame(minWidth: 44, minHeight: 44) }.font(.subheadline)
                 }
             }
             ProgressView(value: Double(done.count), total: 150)

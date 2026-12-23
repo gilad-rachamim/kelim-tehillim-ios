@@ -22,7 +22,7 @@ struct NameSheet: View {
                             ForEach(Psalms.azkara, id: \.self) { n in
                                 Button(gematria(n)) { chosen.formSymmetricDifference([n]) }
                                     .buttonStyle(.bordered)
-                                    .tint(chosen.contains(n) ? .tekhelet : .gray)
+                                    .tint(chosen.contains(n) ? .tekhelet : Color.primary)
                                     .accessibilityAddTraits(chosen.contains(n) ? .isSelected : [])
                             }
                         }

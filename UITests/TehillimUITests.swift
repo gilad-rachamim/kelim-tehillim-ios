@@ -57,6 +57,7 @@ final class TehillimUITests: XCTestCase {
         app.navigationBars.buttons.element(boundBy: 0).tap()
         for _ in 0..<6 { app.swipeDown() }
         XCTAssertTrue(has("1 מתוך 150"))
+        for _ in 0..<4 where !app.buttons["פרק 1, נקרא"].exists { app.swipeUp() }
         XCTAssertTrue(app.buttons["פרק 1, נקרא"].exists)
     }
 
