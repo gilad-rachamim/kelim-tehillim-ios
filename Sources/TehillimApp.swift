@@ -33,6 +33,15 @@ struct Shortcuts: AppShortcutsProvider {
 
 @main
 struct TehillimApp: App {
+    init() {
+        #if DEBUG
+        // לבדיקות אוטומטיות בלבד: פתיחה נקייה
+        if ProcessInfo.processInfo.environment["TEHILLIM_RESET"] == "1", let id = Bundle.main.bundleIdentifier {
+            UserDefaults.standard.removePersistentDomain(forName: id)
+        }
+        #endif
+    }
+
     var body: some Scene {
         WindowGroup {
             HomeView()

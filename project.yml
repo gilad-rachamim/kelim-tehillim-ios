@@ -29,3 +29,28 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.hakelim.tehillim
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  TehillimTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    dependencies: [{target: Tehillim}]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+  TehillimUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies: [{target: Tehillim}]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Tehillim
+schemes:
+  Tehillim:
+    build:
+      targets: {Tehillim: all, TehillimTests: [test], TehillimUITests: [test]}
+    test:
+      targets: [TehillimTests, TehillimUITests]
+    archive:
+      config: Release
