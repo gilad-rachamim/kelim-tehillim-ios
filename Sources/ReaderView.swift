@@ -21,6 +21,7 @@ struct ReaderView: View {
                         .font(.title3.bold()).frame(maxWidth: .infinity).padding(.vertical, 14)
                 }
                 .buttonStyle(.borderedProminent)
+                .tint(.deep)
                 .clipShape(Capsule())
             }
             .padding(14)

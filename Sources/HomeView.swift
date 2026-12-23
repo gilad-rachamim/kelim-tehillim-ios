@@ -92,7 +92,7 @@ struct HomeView: View {
         }
         .foregroundStyle(.white)
         .padding(18)
-        .background(LinearGradient(colors: [.tekhelet, .ink], startPoint: .top, endPoint: .bottom), in: RoundedRectangle(cornerRadius: 28))
+        .background(LinearGradient(colors: [.deep, .ink], startPoint: .top, endPoint: .bottom), in: RoundedRectangle(cornerRadius: 28))
     }
 
     private var resumeRow: some View {
@@ -149,7 +149,7 @@ struct HomeView: View {
                                 .font(.system(.body, design: .serif).bold())
                                 .frame(maxWidth: .infinity, minHeight: 44)
                                 .foregroundStyle(done.contains(n) ? .white : Color.primary)
-                                .background(done.contains(n) ? Color.tekhelet : Color.card, in: RoundedRectangle(cornerRadius: 10))
+                                .background(done.contains(n) ? Color.deep : Color.card, in: RoundedRectangle(cornerRadius: 10))
                                 .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(todays.contains(n) ? Color.tekhelet : .clear, lineWidth: 2.5))
                         }
                         .accessibilityLabel("פרק \(n)" + (done.contains(n) ? ", נקרא" : ""))

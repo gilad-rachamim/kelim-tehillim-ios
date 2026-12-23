@@ -135,6 +135,6 @@ struct GuideView: View {
         }
         .foregroundStyle(.white)
         .tint(.white)
-        .background(LinearGradient(colors: [.tekhelet, .ink], startPoint: .top, endPoint: .bottom).ignoresSafeArea())
+        .background(LinearGradient(colors: [.deep, .ink], startPoint: .top, endPoint: .bottom).ignoresSafeArea())
     }
 }

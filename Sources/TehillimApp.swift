@@ -3,7 +3,8 @@ import AppIntents
 
 extension Color {
     static let ink = Color(red: 0.11, green: 0.14, blue: 0.36)      // דיו אינדיגו
-    static let tekhelet = Color(red: 0.20, green: 0.36, blue: 0.82) // תכלת עמוק
+    static let deep = Color(red: 0.20, green: 0.36, blue: 0.82)     // תכלת עמוק, למילוי
+    static let tekhelet = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.56, green: 0.70, blue: 1.0, alpha: 1) : UIColor(red: 0.20, green: 0.36, blue: 0.82, alpha: 1) }) // לכיתוב ולסמלים
     static let paper = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.05, green: 0.06, blue: 0.14, alpha: 1) : UIColor(red: 0.95, green: 0.96, blue: 0.99, alpha: 1) })
     static let card = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.10, green: 0.12, blue: 0.24, alpha: 1) : .white })
 }
